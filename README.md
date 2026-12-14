@@ -206,6 +206,4 @@ guardrail/
 ---
 
 
-## License
 
-`<choose a license, e.g. MIT>`
