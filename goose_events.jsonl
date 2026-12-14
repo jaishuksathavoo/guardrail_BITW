@@ -1,0 +1,2 @@
+{"t":1797272253.13,"ethertype":"0x88B8","src_mac":"de:ad:be:ef:00:99","gocbRef":"SUB1/LLN0$GO$gcbTrip","stNum":99,"sqNum":0,"trip":true,"verdict":"ALERT","reasons":["unknown publisher MAC de:ad:be:ef:00:99","physics mismatch: trip while grid healthy (f=49.99 Hz, predicted 49.99-50.61 Hz)"]}
+{"t":1797272292.29,"ethertype":"0x88B8","src_mac":"de:ad:be:ef:00:99","gocbRef":"SUB1/LLN0$GO$gcbTrip","stNum":99,"sqNum":0,"trip":true,"verdict":"ALERT","reasons":["unknown publisher MAC de:ad:be:ef:00:99","replay/backward counter (st=99, sq=0)"]}

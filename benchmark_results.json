@@ -1,0 +1,72 @@
+{
+  "timestamp": 1797253462.928455,
+  "latency": {
+    "table_p50_us": 24.1,
+    "table_p99_us": 50.7,
+    "live_p50_us": 493.5,
+    "live_p99_us": 803.4,
+    "speedup_p50x": 20.5
+  },
+  "e2e_tcp_p50_us": 1675.6,
+  "e2e_tcp_p99_us": 8138.7,
+  "attack_breakdown": {
+    "breaker_toggle": {
+      "detected": 25,
+      "total": 25
+    },
+    "load_injection": {
+      "detected": 25,
+      "total": 25
+    },
+    "setpoint_attack": {
+      "detected": 25,
+      "total": 25
+    },
+    "spoofed_telemetry": {
+      "detected": 14,
+      "total": 15
+    },
+    "unauthorized_reg": {
+      "detected": 5,
+      "total": 5
+    },
+    "malformed_frames": {
+      "detected": 5,
+      "total": 5
+    },
+    "flood_dos": {
+      "detected": 5,
+      "total": 5
+    }
+  },
+  "attacks_detected": 104,
+  "attacks_total": 105,
+  "detection_rate_pct": 99.05,
+  "fp_blocked": 0,
+  "fp_total_writes": 100,
+  "false_positive_rate_pct": 0.0,
+  "spoof_mean_excursion_hz": 0.348,
+  "checks": {
+    "signed_override_valid": true,
+    "tampered_override_rejected": true,
+    "stale_live_twin_fallback": true,
+    "hash_chain_valid": true,
+    "hash_chain_records": 306,
+    "hash_chain_error": null
+  },
+  "proxy_stats": {
+    "reads": 220,
+    "writes": 306,
+    "green": 171,
+    "yellow": 21,
+    "red": 114,
+    "timeout": 0,
+    "override": 0,
+    "passed": 192,
+    "blocked": 114,
+    "security_drops": 25,
+    "spoof_alerts": 10,
+    "p50_us": 164,
+    "p99_us": 1637
+  }
+}

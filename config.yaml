@@ -1,0 +1,90 @@
+site: demo-microgrid
+plc:   {host: 127.0.0.1, port: 1502}
+proxy: {listen_host: 127.0.0.1, listen_port: 5020}
+
+registers:                       # all site facts live here
+  voltage:      {addr: 0,  scale: 0.1}
+  current:      {addr: 1,  scale: 0.1}
+  frequency:    {addr: 2,  scale: 0.01}
+  extra_load:   {addr: 10, scale: 0.001}   # controllable load, pu
+  gen_setpoint: {addr: 11, scale: 0.001}   # generator power setpoint, pu
+  breaker:      {addr: 12, scale: 1}       # read-back of coil 0
+  disturbance:  {addr: 20, scale: 0.001}   # PHYSICAL event injector (direct PLC only)
+
+breaker: {coil: 0, load_pu: 0.30}          # opening it drops 0.30 pu of load
+
+twin:
+  f0: 50.0
+  H: 3.0
+  droop_R: 0.05
+  step_ms: 5
+  horizon_ms: 500
+  cos_phi: 0.9
+  s_base_va: 62354
+  timeout_ms: 10
+
+bands:
+  green: [49.8, 50.2]
+  red:   [49.5, 50.5]
+
+rate_limit: {max_writes: 1, per_seconds: 2}
+breaker_min_interval_s: 3
+
+consistency:
+  freq_tol_hz: 0.12
+  roc_limit_hz_s: 4.0
+  trim_gain: 0.15
+  trim_max_pu: 0.35
+
+envelope:
+  refresh_ms: 200
+  ttl_ms: 1000
+  grid_min: -1.0
+  grid_max: 1.0
+  grid_step: 0.005
+
+security:
+  allowed_clients: ["127.0.0.1", "::1"]
+  default_deny_unknown_writes: true
+  controllable_registers: [10, 11]
+  controllable_coils: [0]
+  flood_limit: {max_writes: 25, per_seconds: 1.0}
+  override_secret: "guardrail-hackathon-hmac-key"
+  override_pin: "2026"
+  override_ttl_s: 30
+
+goose:
+  listen_host: 127.0.0.1
+  listen_port: 5021
+  allowed_macs: ["00:1b:1b:01:02:03"]
+  gocb_ref: "SUB1/LLN0$GO$gcbTrip"
+  conf_rev: 1
+  max_rate_hz: 20
+
+dashboard:
+  host: 127.0.0.1
+  port: 8501
+
+paths:
+  events: events.jsonl
+  telemetry: telemetry.jsonl
+  goose_events: goose_events.jsonl
+  stats: stats.json
+  override: override.token
+  benchmark: benchmark_results.json
+
+# The plant is deliberately NOT the twin: different H, lagged governor,
+# secondary control, load damping, noise, different power factor.
+plant:
+  H: 3.4
+  D: 1.0
+  gov_tau: 0.6
+  droop_R: 0.05
+  sec_gain: 0.3
+  cos_phi: 0.92
+  base_load: 0.40
+  initial_sp: 0.70
+  noise_f: 0.004
+  noise_load: 0.0015
+  dt_ms: 10
+  disturbance_secs: 8
