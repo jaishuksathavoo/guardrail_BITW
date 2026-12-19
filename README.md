@@ -5,8 +5,7 @@
 Guardrail is an inline proxy that sits between SCADA and an unmodified PLC. Before any write command reaches the PLC, it runs a dry-run simulation of the grid's swing equation and checks whether the command would push frequency out of range. Reads pass straight through, and the PLC is never touched.
 
 > **Track:** Critical Infrastructure / OT Security
-> **Team:** `PRICKZO`
-> **Event:** HACKZ'26
+> **Team:** `PRICKZO_MIT`
 
 ---
 
